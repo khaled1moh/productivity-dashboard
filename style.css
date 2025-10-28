@@ -1,0 +1,218 @@
+/* --- التصميم العام للصفحة --- */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    display: flex; /* Using flex to center the container */
+    justify-content: center;
+    align-items: flex-start; /* Align container to the top */
+    padding-top: 50px;
+    margin: 0;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* --- الصندوق الرئيسي المشترك --- */
+.container {
+    width: 90%;
+    max-width: 600px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    margin-bottom: 30px; /* Add space below the container */
+}
+
+h1, h2 {
+    text-align: center;
+    color: #333;
+    margin-top: 0;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 30px 0;
+}
+
+/* --- قسم جمع المعلومات --- */
+#user-info-section p {
+    text-align: center;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block; /* Make label appear on its own line */
+    margin-bottom: 8px;
+    color: #444;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group textarea { /* Kept textarea style just in case */
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+    resize: vertical; /* Allow vertical resize for textarea */
+}
+
+.submit-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    background-color: #008CBA;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.submit-button:hover {
+    background-color: #007399;
+}
+
+/* --- قسم لوحة التحكم الرئيسية (مخفي مبدئيًا) --- */
+/* Hidden via inline style in HTML */
+
+#welcome-message {
+    margin-bottom: 20px;
+}
+
+/* منطقة إدخال المهمة */
+.input-area {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+#task-input {
+    flex-grow: 1;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 5px 0 0 5px;
+    outline: none;
+}
+
+.add-btn {
+    padding: 12px 20px;
+    font-size: 20px;
+    font-weight: bold;
+    background-color: #008CBA;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 0 5px 5px 0;
+}
+
+.add-btn:hover {
+    background-color: #007399;
+}
+
+/* --- قائمة المهام --- */
+.task-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    margin-bottom: 30px;
+}
+
+/* تصميم كل مهمة (العنصر li) */
+.task-list li {
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-list li span {
+    flex-grow: 1;
+    font-size: 18px;
+    margin-left: 10px;
+}
+
+/* حاوية الأزرار داخل المهمة */
+.task-buttons button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 18px;
+    margin-left: 8px;
+}
+
+.star-btn { /* تصميم زر النجمة */
+    color: #ccc;
+}
+.star-btn.prioritized { /* تصميم النجمة عند تفعيلها */
+    color: #E63946; /* أحمر */
+}
+/* جعل نص المهمة ذات الأولوية مائلاً */
+.task-list li:has(.star-btn.prioritized) span {
+    font-style: italic;
+}
+
+.complete-btn {
+    color: green;
+}
+
+.delete-btn {
+    color: #E63946; /* أحمر */
+}
+
+/* تصميم المهمة المكتملة */
+.task-list li.completed {
+    background-color: #d4edda;
+    opacity: 0.7;
+}
+.task-list li.completed span {
+    text-decoration: line-through;
+    color: #555;
+}
+
+/* --- قسم النصائح --- */
+.advice-box {
+    background-color: #e9ecef;
+    border-radius: 5px;
+    padding: 20px;
+    margin-bottom: 20px;
+    min-height: 50px;
+    text-align: center;
+}
+
+#advice-text {
+    font-size: 18px;
+    color: #495057;
+    margin: 0;
+}
+
+/* حاوية أزرار النصائح (زر واحد الآن) */
+.advice-buttons {
+    display: flex;
+    justify-content: center; /* توسيط الزر المتبقي */
+}
+
+.advice-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    background-color: #6c757d; /* لون رمادي للزر العادي */
+    color: white;
+}
+.advice-btn:hover {
+    background-color: #5a6268;
+}
+
+/* تم حذف قواعد .advice-btn.gemini */
