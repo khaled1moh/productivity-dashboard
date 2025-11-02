@@ -86,6 +86,31 @@ hr {
     margin-bottom: 20px;
 }
 
+/* === قسم المهام المحدث (مع العدادات) === */
+.tasks-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.tasks-header h2 {
+    margin: 0;
+}
+.task-counters {
+    font-size: 0.9em;
+    color: #555;
+}
+#tasks-remaining {
+    color: #008CBA;
+    font-weight: bold;
+}
+#tasks-completed {
+    color: green;
+    font-weight: bold;
+}
+/* === نهاية قسم المهام المحدث === */
+
+
 /* منطقة إدخال المهمة */
 .input-area {
     display: flex;
@@ -124,6 +149,18 @@ hr {
     margin-bottom: 30px;
 }
 
+/* === تصميم رسالة الحالة الفارغة === */
+.empty-state {
+    padding: 20px;
+    text-align: center;
+    color: #777;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+}
+.empty-state p { /* التأكد من إزالة الهوامش الافتراضية للفقرة */
+    margin: 0;
+}
+
 /* تصميم كل مهمة (العنصر li) */
 .task-list li {
     background-color: #f9f9f9;
@@ -157,9 +194,15 @@ hr {
 .star-btn.prioritized { /* تصميم النجمة عند تفعيلها */
     color: #E63946; /* أحمر */
 }
+/* تصميم الخلفية الحمراء للمهمة ذات الأولوية */
+.task-list li.priority {
+    background-color: #ffebee; /* خلفية حمراء فاتحة جدًا */
+    border-left: 5px solid #E63946;
+}
 /* جعل نص المهمة ذات الأولوية مائلاً */
-.task-list li:has(.star-btn.prioritized) span {
+.task-list li.priority span {
     font-style: italic;
+    font-weight: bold;
 }
 
 .complete-btn {
@@ -215,4 +258,215 @@ hr {
     background-color: #5a6268;
 }
 
-/* تم حذف قواعد .advice-btn.gemini */
+/* --- قسم مؤقت بومودورو (جديد) --- */
+
+.pomodoro-timer {
+    text-align: center;
+}
+
+/* أزرار اختيار الوضع (عمل/راحة) */
+.timer-modes {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.mode-btn {
+    padding: 8px 15px;
+    font-size: 1em;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+    color: #555;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.mode-btn.active { /* التصميم عند تفعيل الزر */
+    background-color: #333;
+    color: white;
+    border-color: #333;
+}
+
+/* شاشة عرض الوقت */
+.timer-display {
+    font-size: 4em; /* خط كبير جدًا */
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+    direction: ltr; /* لضمان عرض 25:00 بشكل صحيح */
+}
+
+/* أزرار التحكم بالوقت (+/-) */
+.time-adjust-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#time-setting-display {
+    font-size: 1.2em;
+    color: #444;
+    width: 100px; /* عرض ثابت لضمان عدم اهتزاز الأزرار */
+}
+
+.time-adjust-btn {
+    font-size: 1.5em;
+    font-weight: bold;
+    padding: 5px 15px;
+    background-color: #eee;
+    border: 1px solid #ddd;
+    border-radius: 50%; /* جعلها دائرية */
+    cursor: pointer;
+}
+
+/* تصميم الزر "الباهت" (المعطل) */
+.time-adjust-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* أزرار التحكم الرئيسية (ابدأ/إيقاف...) */
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.timer-btn {
+    padding: 10px 20px;
+    font-size: 1em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #008CBA;
+    color: white;
+}
+.timer-btn:hover {
+    opacity: 0.9;
+}
+#reset-timer-btn {
+    background-color: #6c757d;
+}
+
+/* زر استراحة الغداء */
+.lunch-break {
+    margin-top: 15px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+.lunch-btn {
+    width: 80%;
+    background-color: #28a745; /* أخضر */
+}
+.lunch-btn:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}
+/* --- 💡 6. تصميم النافذة المنبثقة (Modal) لمواقيت الصلاة 💡 --- */
+
+/* الغلاف الخارجي (الخلفية شبه الشفافة) */
+.modal-overlay {
+    position: fixed; /* يبقى ثابتًا حتى مع تمرير الصفحة */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* خلفية سوداء بشفافية 60% */
+    
+    display: flex; /* نستخدم Flexbox لتوسيط الصندوق الداخلي */
+    justify-content: center;
+    align-items: center;
+    
+    z-index: 2000; /* لضمان ظهوره فوق كل شيء */
+    
+    /* للأسف، خاصية "البهتان" (backdrop-filter) لا تعمل في كل المتصفحات، 
+       لذا نستخدم الخلفية شبه الشفافة كبديل ممتاز */
+}
+
+/* صندوق المحتوى الداخلي (البطاقة البيضاء) */
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    width: 90%;
+    max-width: 500px; /* نفس عرض الصندوق الرئيسي */
+    position: relative; /* لكي نتمكن من تثبيت زر الإغلاق بداخله */
+}
+
+/* زر الإغلاق (X) */
+.close-modal-btn {
+    position: absolute;
+    top: 10px;
+    left: 15px; /* نضعه على اليسار (لأنه عكس اتجاه الصفحة العربية) */
+    background: none;
+    border: none;
+    font-size: 24px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+}
+.close-modal-btn:hover {
+    color: #333;
+}
+
+/* تصميم الجدول الذي طلبته */
+.prayer-table {
+    width: 100%;
+    border-collapse: collapse; /* لدمج حدود الخلايا */
+    margin-top: 20px;
+}
+
+.prayer-table th,
+.prayer-table td {
+    padding: 12px;
+    text-align: right;
+    border-bottom: 1px solid #eee;
+}
+
+.prayer-table th {
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+/* تصميم زر "صح" داخل الجدول */
+.prayer-complete-btn {
+    background-color: #eee;
+    color: #333;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+/* تصميم الزر عند الإنجاز */
+.prayer-complete-btn.done {
+    background-color: #28a745; /* أخضر */
+    color: white;
+}
+
+/* تصميم الصف المكتمل */
+.prayer-table tr.completed td {
+    text-decoration: line-through;
+    color: #aaa;
+}
+
+/* رسالة "بارك الله بك" */
+.blessing-message {
+    text-align: center;
+    color: green;
+    font-weight: bold;
+    margin-top: 10px;
+    /* ستكون فارغة ومخفية معظم الوقت */
+}
+
+/* رسالة الحالة (جاري تحديد موقعك...) */
+.status-message {
+    text-align: center;
+    color: #555;
+    font-style: italic;
+    margin-top: 10px;
+}
